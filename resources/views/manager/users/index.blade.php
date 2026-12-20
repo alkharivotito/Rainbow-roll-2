@@ -90,7 +90,6 @@
                                                 <select name="role" class="form-control form-control-dark" required>
                                                     <option value="kasir" {{ $u->role === 'kasir' ? 'selected' : '' }}>Kasir</option>
                                                     <option value="manager" {{ $u->role === 'manager' ? 'selected' : '' }}>Manager</option>
-                                                    <option value="pelanggan" {{ $u->role === 'pelanggan' ? 'selected' : '' }}>Pelanggan</option>
                                                 </select>
                                             </div>
                                             <div class="form-group mb-0">
