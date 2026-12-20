@@ -16,15 +16,24 @@ class KasirController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Transaksi::with(['pelanggan', 'details.barang'])->latest();
+        $query = Transaksi::with(['pelanggan', 'details.barang']);
 
+        // Default tampilkan tanggal hari ini jika tidak ada parameter filter tanggal
+        $tanggal = $request->has('tanggal') ? $request->tanggal : now()->toDateString();
+
+        if (!empty($tanggal)) {
+            // Filter berdasarkan tanggal ambil (atau ganti ke waktu_tanggal_transaksi jika ingin berdasarkan tgl pesan)
+            $query->whereDate('tanggal_ambil', $tanggal);
+        }
+
+        // Filter Status (yang sudah ada sebelumnya)
         if ($request->filled('status')) {
             $query->where('status_pesanan', $request->status);
         }
 
-        $transaksis = $query->get();
+        $transaksis = $query->latest()->get();
 
-        return view('kasir.pesanan.index', compact('transaksis'));
+        return view('kasir.pesanan.index', compact('transaksis', 'tanggal'));
     }
 
     public function create()
