@@ -37,7 +37,7 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
 });
 
 // Route Manajer
-Route::middleware(['auth', 'role:manager'])->prefix('manajer')->name('manager.')->group(function () {
+Route::middleware(['auth', 'role:manajer'])->prefix('manajer')->name('manager.')->group(function () {
     Route::get('/dashboard', [ManajerController::class, 'dashboard'])->name('dashboard');
     Route::get('/laporan/pdf', [ManajerController::class, 'exportPdf'])->name('laporan.pdf');
     Route::get('/laporan/export-excel', [ManajerController::class, 'exportExcel'])->name('laporan.excel');

@@ -150,7 +150,7 @@
 
             <hr class="sidebar-divider my-0 border-secondary">
 
-            @if(Auth::user()->role === 'manager')
+            @if(Auth::user()->role === 'manajer')
             <hr class="sidebar-divider border-secondary">
             <div class="sidebar-heading">Manajemen</div>
 

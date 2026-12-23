@@ -63,7 +63,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
 
             <button class="carousel-control-prev hero-prev" type="button" data-bs-target="#hero-hero-carousel" data-bs-slide="prev">
@@ -132,7 +131,7 @@
                         <i class="bi bi-search"></i>
                     </span>
                     <input type="text" id="searchMenu" class="form-control bg-dark text-white border-secondary"
-                           placeholder="Cari varian Rainbow Roll (contoh: Cokelat, Keju)...">
+                        placeholder="Cari varian Rainbow Roll (contoh: Cokelat, Keju)...">
                 </div>
                 <div id="pesanKosongSearch" class="text-center text-muted small mt-2 d-none">
                     Produk tidak ditemukan. Coba kata kunci lain.
@@ -146,7 +145,7 @@
                 $isHabis = ($barang->stok <= 0 || $barang->status_po === 'Habis');
             @endphp
             <div class="col-lg-6 produk-item {{ $loop->index >= 6 ? 'menu-extra d-none' : '' }}"
-                 data-nama="{{ strtolower($barang->nama . ' ' . $barang->deskripsi) }}">
+                data-nama="{{ strtolower($barang->nama . ' ' . $barang->deskripsi) }}">
                 <div class="dish-row">
                     <div class="dish-thumb position-relative overflow-hidden">
                         @if($barang->alamat_gambar)
